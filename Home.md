@@ -4,4 +4,4 @@ Clue: Windows Setup Checklist ([PowerShell](poweshell))
 
 Node.js: [Installing](url) Node.js LTS (v20.x)
 
-What we deployed ([frontend](url))
+What we deployed ([frontend](frontend))
