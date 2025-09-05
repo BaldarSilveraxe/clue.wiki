@@ -9,3 +9,5 @@ What we deployed ([frontend](frontend))
 Clue Deployment [Guide](Guide) (Vercel + Render)
 
 Clue [Architecture](Architecture) (Vite + Yjs + Hocuspocus)
+
+[PowerShell Sanity check](PowerShell Sanity check)
