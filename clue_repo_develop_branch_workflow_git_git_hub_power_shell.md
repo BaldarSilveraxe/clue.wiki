@@ -153,5 +153,5 @@ git -C "$env:USERPROFILE\projects\clue" status
 - Chores: `chore/<task>`
 - Releases (if used): `release/<date-or-version>`
 
-*End of cheat sheet.*
+
 
