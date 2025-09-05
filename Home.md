@@ -1,4 +1,4 @@
-[clue repo develop branch workflow GitHub/Power Shell](clue_repo_develop_branch_workflow_git_git_hub_power_shell)
+[Clue Repo — Develop Branch Workflow (Git/GitHub, PowerShell)](clue_repo_develop_branch_workflow_git_git_hub_power_shell)
 
 
 Clue: Windows Setup Checklist ([PowerShell](poweshell))
