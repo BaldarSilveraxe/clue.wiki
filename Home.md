@@ -7,3 +7,5 @@ Node.js: [Installing](url) Node.js LTS (v20.x)
 What we deployed ([frontend](frontend))
 
 Clue Deployment [Guide](Guide) (Vercel + Render)
+
+Clue [Architecture](Architecture) (Vite + Yjs + Hocuspocus)
