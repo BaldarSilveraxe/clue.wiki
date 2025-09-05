@@ -2,6 +2,8 @@
 
 [Clue Board — Deployment Guide (Vercel + Render)](deployment)
 
+[Windows Setup Checklist](windows_setup)
+
 
 Clue: Windows Setup Checklist ([PowerShell](poweshell))
 
