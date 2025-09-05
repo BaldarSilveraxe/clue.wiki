@@ -1,157 +1,166 @@
 # Clue Repo — Develop Branch Workflow (Git/GitHub, PowerShell)
 
-> One‑page reference for a persistent `develop` branch + short‑lived feature branches. Assumes remote `origin` on GitHub and default mainline `main`.
+> Beginner‑friendly guide for keeping a stable `main` branch and a working `develop` branch. Written step‑by‑step so you don’t need to guess paths or names.
 
 ---
 
 ## Prereqs
-- Install Git + sign in to GitHub.
-- Local repo path: `C:\Users\<you>\projects\clue` (adjust if needed).
-- Remote should be your GitHub repo.
+
+* Install Git and sign in to GitHub.
+* Choose a folder on your computer to hold your projects. Example: `C:\Users\\<you>\\projects`.
+
+---
+
+## Cloning the repo (first time)
+
+Go into your projects folder, then run clone:
 
 ```powershell
-cd "$env:USERPROFILE\projects\clue"
-git status
-git rev-parse --show-toplevel
-git remote -v
-```
+cd "$env:USERPROFILE\projects"
 
-If not a repo yet:
-```powershell
+# This makes a new folder called 'clue' automatically
 git clone https://github.com/BaldarSilveraxe/clue.git
 cd clue
 ```
 
+👉 If you want a different folder name:
+
+```powershell
+git clone https://github.com/BaldarSilveraxe/clue.git clue-dev
+cd clue-dev
+```
+
+Now you only have one GitHub repo, but you can have multiple local folders if you want (e.g., `clue`, `clue-dev`).
+
 ---
 
 ## First‑time setup of `develop`
+
 ```powershell
+# make sure your local repo is up to date
 git fetch origin
 git switch main
 git pull --ff-only
 
+# create and push a new branch called develop
 git switch -c develop
 git push -u origin develop
 ```
 
-> On GitHub: (optional) protect `main` and `develop` (require PRs, status checks).
+Now you have two main branches:
+
+* `main` → stable code
+* `develop` → where you do day‑to‑day work
 
 ---
 
-## Daily loop (working on `develop`)
-1) Sync and work
+## Daily workflow on `develop`
+
 ```powershell
 cd "$env:USERPROFILE\projects\clue"
 
-# ensure you're on develop
-git switch develop
+git switch develop       # make sure you’re on develop
+git fetch origin         # get latest changes
 
-# get latest from remote
-git fetch origin
+git rebase origin/main   # update develop with main (or use merge)
 
-# rebase or merge from main (pick one)
-git rebase origin/main   # keeps history linear
-# git merge origin/main  # simpler, allows merge commits
-
-# do work
+# make changes
 git add -A
-git commit -m "WIP: ..."
+git commit -m "WIP: your message here"
 git push
 ```
 
-2) Open PR: **develop → main** on GitHub when you’re ready to release.
+When you’re ready, open a Pull Request on GitHub: **develop → main**.
 
 ---
 
-## Feature branches (recommended)
-Create from `develop`, keep small, merge back quickly.
+## Feature branches (for specific tasks)
+
 ```powershell
-# start
+# start from develop
 git switch develop
 git pull --ff-only
 
+# make a branch for your task
 git switch -c feature/konva-canvas
 
-# work
+# do your work
 git add -A
 git commit -m "feat(canvas): add Konva board scaffold"
 git push -u origin feature/konva-canvas
 
-# open PR: feature → develop (GitHub)
+# open PR: feature → develop
 
-# after merge
+# after merge back on GitHub
 git switch develop
 git pull --ff-only
-
 git branch -d feature/konva-canvas
 git push origin --delete feature/konva-canvas
 ```
 
 ---
 
-## Cutting a release from `develop`
-```powershell
-# on GitHub: open PR develop → main, get reviews/CI green, merge
+## Cutting a release (merge develop → main)
 
-# tag the release (optional)
+On GitHub: open a Pull Request **develop → main**. After merge:
+
+```powershell
 git switch main
 git pull --ff-only
 
-$tag = "v2025.09.05"   # example
-git tag -a $tag -m "Release $tag"
-git push origin $tag
+# optional: tag a release
+git tag -a v2025.09.05 -m "Release v2025.09.05"
+git push origin v2025.09.05
 ```
 
 ---
 
-## Keeping `develop` healthy
-- Rebase/merge from `main` regularly.
-- Keep feature branches short‑lived (hours/days, not weeks).
-- Prefer small PRs with clear titles and conventional commits (e.g., `feat:`, `fix:`, `chore:`).
+## Good habits for beginners
+
+* Keep `develop` up to date with `main`.
+* Use small feature branches instead of doing everything in one.
+* Always check your current folder (`pwd` or `Get-Location`) before running Git commands.
+* Use `git status` often—it tells you exactly where you are and what’s staged.
 
 ---
 
-## Quick fixes & safety nets
+## Quick reference commands
+
 ```powershell
-# see all branches
+# show all branches
 git branch -a
 
-# rename current branch
-git branch -m new-name
+# switch branches
+git switch <branch>
 
-# undo last commit (keep changes staged)
+# see current repo info
+git remote -v
+git rev-parse --show-toplevel
+
+# undo last commit but keep files
 git reset --soft HEAD~1
 
-# discard local changes (careful!)
+# throw away all local changes (danger!)
 git reset --hard HEAD
-
-# find where a change came from
-git log --oneline --graph --decorate --all
 ```
 
 ---
 
 ## Troubleshooting
-- **“not a git repository”** → `cd` into the repo or `git clone` it.
-- **“fatal: not possible to fast-forward”** on `pull --ff-only` → `git fetch` then `git rebase origin/<branch>` (or use `git pull --rebase`).
-- **Conflicts during rebase** → fix files, `git add <file>`, continue with `git rebase --continue`.
 
----
-
-## Optional: Use `-C` to target by path
-Run Git from anywhere but act on the repo path explicitly.
-```powershell
-git -C "$env:USERPROFILE\projects\clue" status
-```
+* **“not a git repository”** → You’re not inside a cloned repo folder. `cd` into it.
+* **“destination path already exists”** → The folder is already there. Delete/rename it, or choose a new name when cloning.
+* **Merge/rebase conflicts** → Fix files manually, `git add <file>`, then continue (`git rebase --continue`).
 
 ---
 
 ### Branch naming
-- Long‑running: `develop`
-- Features: `feature/<topic>`
-- Fixes: `fix/<bug>`
-- Chores: `chore/<task>`
-- Releases (if used): `release/<date-or-version>`
 
+* Main line: `main`
+* Long‑running dev: `develop`
+* Features: `feature/<topic>`
+* Fixes: `fix/<bug>`
+* Chores: `chore/<task>`
+* Releases: `release/<date-or-version>`
 
-
+*End of beginner‑friendly cheat sheet.*
